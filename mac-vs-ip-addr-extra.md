@@ -1,4 +1,4 @@
-# MAC Addresses vs IP Addresses
+# MAC Addresses vs IP Addresses (extra reading)
 
 ## 1. What are MAC and IP addresses?
 
