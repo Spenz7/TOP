@@ -1,4 +1,4 @@
-# MAC Addresses vs IP Addresses (extra reading)
+# MAC Addresses vs IP Addresses (Extra Reading)
 
 ## 1. What are MAC and IP addresses?
 
@@ -26,6 +26,37 @@ There are two common types of Layer 2 frames:
 - **Wi-Fi frame:** Used for wireless Wi-Fi connections.
 
 Both carry IP packets and contain MAC addresses used for delivery over their respective network links.
+
+### Why do we need MAC addresses?
+
+Imagine Laptop A wants to send data to Laptop B across the internet.
+
+- **IP address:** Identifies the ultimate destination (B).
+- **MAC address:** Identifies the next device that should receive the frame on the current network link.
+
+For example:
+
+```mermaid
+flowchart LR
+    A["Laptop A"] -->|"Frame addressed to Router 1"| R1["Router 1"]
+    R1 -->|"New frame addressed to Router 2"| R2["Router 2"]
+    R2 -->|"New frame addressed to Router 3"| R3["Router 3"]
+    R3 -->|"New frame addressed to B"| B["Laptop B"]
+```
+
+At each router:
+
+1. The router examines the destination IP address to determine where the packet needs to go.
+2. It determines the next hop.
+3. It creates a new Layer 2 frame addressed to that next hop's MAC address.
+4. The next router receives the frame and repeats the process.
+
+**Key point:**
+
+- The IP packet's source and destination IP addresses normally remain the same throughout routing.
+- The MAC addresses change at each routed hop because a new Layer 2 frame is created for the next network link.
+
+> **Nuance:** IP addresses normally stay constant across routed hops, but NAT can modify them. The diagram illustrates ordinary routing without NAT.
 
 ## 2. How do MAC and IP addresses work together?
 
@@ -56,7 +87,7 @@ Assume:
      - Destination MAC: B's MAC address.
 5. The switch forwards the frame to B based on B's MAC address.
 
-**Important:** The switch does not change the source or destination MAC addresses.
+**Important:** A standard Layer 2 switch does not change the source or destination MAC addresses.
 
 **Note:** IPv6 uses Neighbor Discovery (NDP) instead of ARP to discover a device's MAC address.
 
@@ -67,6 +98,7 @@ Assume A and B are connected to the same Wi-Fi AP, which is usually built into t
 Wi-Fi uses Wi-Fi frames instead of Ethernet frames. The simplified delivery looks like this:
 
 **First frame (A -> AP):**
+
 - IP packet:
   - Source IP: A's IP address.
   - Destination IP: B's IP address.
@@ -76,17 +108,13 @@ Wi-Fi uses Wi-Fi frames instead of Ethernet frames. The simplified delivery look
   - Destination MAC: B's MAC address.
 
 **Second frame (AP -> B):**
+
 - IP packet: Still has A's IP as the source and B's IP as the destination.
 - Wi-Fi frame:
   - Source MAC: AP's MAC address.
   - Destination MAC: B's MAC address.
 
 The AP receives the first frame and forwards the IP packet to B in a new frame.
-
-**Why do we need both?**
-
-- IP identifies the intended destination.
-- MAC addresses handle delivery over each network link.
 
 ### Case 2: Two devices communicating across different networks
 
@@ -107,12 +135,11 @@ Assume Laptop A and Laptop B are connected to completely different networks, eac
 5. At each routed hop, the Layer 2 frame is replaced with a new frame containing MAC addresses for the next network link.
 6. When the data reaches B's LAN, the network equipment delivers it to B using B's MAC address.
 
-**Why do we need both?**
+**Key point:**
 
 - IP allows routers to forward packets across different networks towards B.
 - MAC addresses allow each frame to reach the next device on its network link.
-
-A's MAC address is only used on the first link (A to A's router). It is not used to directly reach B across the internet.
+- A's MAC address is only used on the first link (A to A's router). It is not used to directly reach B across the internet.
 
 ## 3. Why do IP addresses change while MAC addresses usually stay the same?
 
