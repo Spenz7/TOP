@@ -1,3 +1,10 @@
+Windows 11
+└── WSL2 (Linux environment)
+    └── Ubuntu 24.04.4
+        ├── Git 2.43.0
+        ├── curl
+        └── Bash
+
 The sequence is:
 
 1. Windows 11 remains your main operating system. You don't replace Windows or switch to Ubuntu.
